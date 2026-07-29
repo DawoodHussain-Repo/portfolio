@@ -7,45 +7,90 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SectionHeader } from "@/components/ui/section-header";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const highlights = [
+const engineeringProjects = [
   {
+    id: "leadtrail",
     number: "01",
-    title: "LeadTrail SaaS & DocIntel",
-    subtitle: "Applied AI & Contract Intelligence",
+    title: "LeadTrail — AI RFQ Triage SaaS",
+    subtitle: "Founder & Solo Engineer • 2026 – Present",
+    isLimeHighlight: true,
     description:
-      "Engineered LeadTrail (AI RFQ Triage SaaS with two-stage Claude/LangChain pipeline) and DocIntel (AI contract analysis detecting high-risk clauses).",
-    theme: "dark",
-    graphic: "lines",
+      "Founded and solo-built an AI-powered SaaS that triages incoming RFQs for industrial fastener distributors, architecting a two-stage AI pipeline (Claude Haiku for extraction, LangChain for lead scoring and draft generation). Deployed on Fly.io and Vercel.",
+    highlights: [
+      "Two-stage AI extraction & lead scoring pipeline",
+      "Owned full product lifecycle: pricing strategy & outbound validation",
+      "Deployed on Fly.io & Vercel serving industrial distributors",
+    ],
+    tech: ["FastAPI", "TanStack Start", "Claude", "LangChain", "Fly.io", "Vercel"],
+    github: "https://github.com/DawoodHussain-Repo",
   },
   {
+    id: "gater",
     number: "02",
-    title: "98.59% Test Repair Accuracy",
-    subtitle: "GATeR — Knowledge Graph + RAG",
+    title: "GATeR — Test Repair System",
+    subtitle: "FYP Technical Lead • 2025 – 2026",
+    isLimeHighlight: false,
     description:
-      "Led FYP team building GATeR — combined Kuzu Knowledge Graph traversal and LanceDB vector search to repair broken Java tests across 1,207 test cases.",
-    theme: "light",
-    graphic: "dots",
+      "Led technical development of a 4-person FYP — built a RAG pipeline combining Knowledge Graph (Kuzu) traversal and Vector Search (LanceDB) to automatically repair broken Java test methods. Achieved 98.59% compilation rate across 1,207 test cases.",
+    highlights: [
+      "Achieved 98.59% compilation rate vs. 87.90% baseline",
+      "Knowledge Graph (Kuzu) + Vector Search (LanceDB) RAG pipeline",
+      "Quantified component contributions through ablation studies",
+    ],
+    tech: ["Python", "Kuzu", "LanceDB", "LangChain", "RAG", "Java"],
+    github: "https://github.com/DawoodHussain-Repo",
   },
   {
+    id: "docintel",
     number: "03",
-    title: "8-Node OCR Translation Pipeline",
-    subtitle: "Computer Vision & Text Recomposition",
+    title: "DocIntel — AI Contract Analysis",
+    subtitle: "End-to-End Contract Intelligence Engine • 2026",
+    isLimeHighlight: false,
     description:
-      "Built an 8-node FastAPI pipeline with Tesseract OCR, Gemini API translation, self-correcting verification, and Pillow layout recomposition.",
-    theme: "dark",
-    graphic: "radial",
+      "Built an end-to-end AI platform ingesting PDF contracts and returning structured risk analysis — detecting dangerous clauses, missing protections, and vague exploitable language with IP-based rate limiting on Vercel.",
+    highlights: [
+      "Benchmarked RAG vs. direct LLM prompting for optimal latency",
+      "Detects dangerous clauses, missing protections & vague language",
+      "Structured JSON output pipeline with Vercel rate limiting",
+    ],
+    tech: ["Next.js", "LangChain.js", "Groq", "Vercel", "Tailwind CSS"],
+    github: "https://github.com/DawoodHussain-Repo",
   },
   {
+    id: "image-pipeline",
     number: "04",
-    title: "Production Architecture & Freelance Fullstack",
-    subtitle: "Scalable Systems & Autonomous Delivery",
+    title: "Image Translation Pipeline",
+    subtitle: "8-Node OCR & Layout Recomposition • 2026",
+    isLimeHighlight: true,
     description:
-      "Scoped, built, and deployed fullstack client applications and AI SaaS platforms. Experienced across React, Next.js, TanStack Start, FastAPI, Node.js, Docker, Fly.io, Vercel, Supabase, and Vector Databases.",
-    theme: "light-wide",
-    graphic: "geometric",
+      "Built an 8-node FastAPI pipeline that OCRs text from images, detects source language with an English early-return, translates through the Gemini API, and recomposites translated text back into the original layout with Pillow.",
+    highlights: [
+      "8-node OCR, Gemini translation & Pillow layout recomposition",
+      "Self-correcting verification step re-checking composited output",
+      "Fail-open detection strategy avoiding edge-case failures",
+    ],
+    tech: ["FastAPI", "Tesseract OCR", "Gemini API", "Pillow", "Python"],
+    github: "https://github.com/DawoodHussain-Repo",
+  },
+  {
+    id: "converso",
+    number: "05",
+    title: "Converso — AI Voice SaaS",
+    subtitle: "Real-Time AI Companion Platform • 2025",
+    isLimeHighlight: false,
+    description:
+      "Architected and built a full-stack AI voice SaaS with tiered subscription gating and real-time voice conversations via Vapi AI, Clerk auth, Supabase backend, and Sentry observability.",
+    highlights: [
+      "Real-time AI voice conversations via Vapi AI integration",
+      "Scalable Supabase backend with Clerk authentication",
+      "Full solo deployment pipeline & Sentry error tracking",
+    ],
+    tech: ["Next.js", "React 19", "Supabase", "Vapi AI", "Clerk", "Sentry"],
+    github: "https://github.com/DawoodHussain-Repo",
   },
 ];
 
@@ -54,211 +99,152 @@ export function ProjectsSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(".highlight-card", {
-        scrollTrigger: {
-          trigger: ".highlights-container",
-          start: "top 80%",
-        },
-        opacity: 0,
-        y: 50,
-        duration: 0.6,
-        stagger: 0.15,
-        ease: "power2.out",
-      });
+      gsap.fromTo(
+        ".engineering-project-card",
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          stagger: 0.15,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".projects-container",
+            start: "top 80%",
+            toggleActions: "play none none none",
+          },
+          clearProps: "transform,opacity",
+        }
+      );
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
-  const renderGraphic = (type: string) => {
-    switch (type) {
-      case "lines":
-        return (
-          <svg className="w-36 h-36 sm:w-48 sm:h-48 opacity-40" viewBox="0 0 200 200" fill="none">
-            {Array.from({ length: 20 }).map((_, i) => (
-              <line
-                key={i}
-                x1="0"
-                y1={10 + i * 10}
-                x2="200"
-                y2={10 + i * 10}
-                stroke="currentColor"
-                strokeWidth="1"
-                opacity="0.3"
-              />
-            ))}
-            <line
-              x1="20"
-              y1="0"
-              x2="180"
-              y2="200"
-              stroke="currentColor"
-              strokeWidth="2"
-            />
-          </svg>
-        );
-      case "dots":
-        return (
-          <svg className="w-36 h-36 sm:w-48 sm:h-48 opacity-40" viewBox="0 0 200 200" fill="none">
-            {Array.from({ length: 15 }).map((_, i) =>
-              Array.from({ length: 15 }).map((_, j) => (
-                <circle
-                  key={`${i}-${j}`}
-                  cx={10 + j * 13}
-                  cy={10 + i * 13}
-                  r="1.5"
-                  fill="currentColor"
-                  opacity="0.2"
-                />
-              ))
-            )}
-            <circle
-              cx="150"
-              cy="150"
-              r="40"
-              stroke="currentColor"
-              strokeWidth="1"
-              opacity="0.4"
-            />
-          </svg>
-        );
-      case "radial":
-        return (
-          <svg className="w-36 h-36 sm:w-48 sm:h-48 opacity-40" viewBox="0 0 200 200" fill="none">
-            {Array.from({ length: 60 }).map((_, i) => {
-              const angle = (i * 6 * Math.PI) / 180;
-              const x1 = 100;
-              const y1 = 100;
-              const x2 = Math.round(100 + Math.cos(angle) * (40 + (i % 3) * 10) * 100) / 100;
-              const y2 = Math.round(100 + Math.sin(angle) * (40 + (i % 3) * 10) * 100) / 100;
-              return (
-                <line
-                  key={i}
-                  x1={x1}
-                  y1={y1}
-                  x2={x2}
-                  y2={y2}
-                  stroke="currentColor"
-                  strokeWidth="0.5"
-                  opacity="0.3"
-                />
-              );
-            })}
-          </svg>
-        );
-      case "geometric":
-        return (
-          <svg
-            className="w-48 h-36 sm:w-72 sm:h-48 opacity-40"
-            viewBox="0 0 300 200"
-            fill="none"
-          >
-            <path
-              d="M250 150 L280 100 L250 50 L220 100 Z"
-              stroke="currentColor"
-              strokeWidth="1"
-              opacity="0.3"
-            />
-            <path
-              d="M260 120 L280 100 L260 80"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              opacity="0.5"
-            />
-            <line
-              x1="220"
-              y1="100"
-              x2="280"
-              y2="100"
-              stroke="currentColor"
-              strokeWidth="1"
-              opacity="0.3"
-            />
-          </svg>
-        );
-      default:
-        return null;
-    }
-  };
-
   return (
     <section className="py-20 md:py-28 bg-surface-base font-sans" id="work" ref={sectionRef}>
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
         <SectionHeader
-          title="Engineering Highlights"
-          subtitle="Key technical milestones across applied AI, RAG systems, and production software"
+          title="Engineering Highlights & Systems"
+          subtitle="Applied AI platforms, SaaS products, RAG systems, and production pipelines engineered from prototype to deployment"
         />
 
-        <div className="highlights-container mt-12 md:mt-20">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-            {highlights.slice(0, 3).map((highlight) => (
+        <div className="projects-container flex flex-col gap-8 my-12">
+          {engineeringProjects.map((project) => (
+            <div key={project.id} className="engineering-project-card">
               <Card
-                key={highlight.number}
-                variant={highlight.theme === "dark" ? "dark" : "light"}
-                className="highlight-card p-8 sm:p-10 min-h-[300px] flex flex-col justify-between overflow-hidden relative group hover:-translate-y-1 transition-transform duration-300"
+                variant="interactive"
+                className={`p-8 sm:p-10 border-2 rounded-xl transition-all duration-200 ${
+                  project.isLimeHighlight
+                    ? "bg-accent-primary text-black border-white shadow-[0_4px_0_0_#FFFFFF] hover:-translate-y-1 hover:shadow-[0_8px_0_0_#FFFFFF]"
+                    : "bg-surface-muted text-white border-white shadow-[0_4px_0_0_#FFFFFF] hover:border-accent-primary hover:shadow-[0_8px_0_0_#E6FF00] hover:-translate-y-1"
+                }`}
               >
-                <CardContent className="p-0 z-interactive relative">
-                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2 leading-snug">
-                    {highlight.title}
-                  </h3>
-                  <p className="text-xs font-semibold tracking-wider uppercase opacity-70 mb-4">
-                    {highlight.subtitle}
-                  </p>
-                  <p className="text-sm leading-relaxed opacity-85">
-                    {highlight.description}
-                  </p>
-                </CardContent>
-                <div className="text-xs font-mono font-semibold tracking-widest opacity-50 z-interactive relative mt-6">
-                  {highlight.number}
-                </div>
-                <div className="absolute bottom-0 right-0 z-content pointer-events-none">
-                  {renderGraphic(highlight.graphic)}
-                </div>
-              </Card>
-            ))}
-          </div>
+                <CardContent className="p-0 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+                  <div className="max-w-3xl">
+                    <div className="flex items-center gap-3 mb-3">
+                      <span
+                        className={`font-mono text-sm font-bold ${
+                          project.isLimeHighlight ? "text-black" : "text-accent-primary"
+                        }`}
+                      >
+                        //{project.number}
+                      </span>
+                      <Badge
+                        variant="solid"
+                        size="sm"
+                        className={`font-mono text-xs font-bold ${
+                          project.isLimeHighlight
+                            ? "bg-black text-accent-primary border-black"
+                            : "bg-surface-subtle text-white border-border-primary"
+                        }`}
+                      >
+                        {project.subtitle}
+                      </Badge>
+                    </div>
 
-          <div className="grid grid-cols-1 gap-6 mb-12">
-            {highlights.slice(3).map((highlight) => (
-              <Card
-                key={highlight.number}
-                variant="light"
-                className="highlight-card p-8 sm:p-10 min-h-[260px] flex flex-col justify-between overflow-hidden relative group hover:-translate-y-1 transition-transform duration-300"
-              >
-                <CardContent className="p-0 z-interactive relative max-w-2xl">
-                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2 leading-snug">
-                    {highlight.title}
-                  </h3>
-                  <p className="text-xs font-semibold tracking-wider uppercase opacity-70 mb-4">
-                    {highlight.subtitle}
-                  </p>
-                  <p className="text-sm leading-relaxed opacity-85">
-                    {highlight.description}
-                  </p>
-                </CardContent>
-                <div className="text-xs font-mono font-semibold tracking-widest opacity-50 z-interactive relative mt-6">
-                  {highlight.number}
-                </div>
-                <div className="absolute bottom-0 right-0 z-content pointer-events-none">
-                  {renderGraphic(highlight.graphic)}
-                </div>
-              </Card>
-            ))}
-          </div>
+                    <h3
+                      className={`text-2xl sm:text-4xl font-display font-extrabold uppercase tracking-tight mb-3 ${
+                        project.isLimeHighlight ? "text-black" : "text-white"
+                      }`}
+                    >
+                      {project.title}
+                    </h3>
 
-          <div className="text-center mt-16 sm:mt-20 md:mt-24 pt-4">
-            <a
-              href="https://github.com/DawoodHussain-Repo?tab=repositories"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Button variant="primary" size="lg" className="inline-flex items-center gap-3">
-                <Github size={20} />
-                <span>View All Projects on GitHub</span>
-                <ArrowRight size={20} />
-              </Button>
-            </a>
-          </div>
+                    <p
+                      className={`text-sm sm:text-base leading-relaxed mb-6 font-sans ${
+                        project.isLimeHighlight ? "text-black font-bold" : "text-text-muted"
+                      }`}
+                    >
+                      {project.description}
+                    </p>
+
+                    <div className="flex flex-col gap-2 mb-6">
+                      {project.highlights.map((highlight, idx) => (
+                        <div
+                          key={idx}
+                          className={`flex items-start gap-2.5 text-xs sm:text-sm font-bold ${
+                            project.isLimeHighlight ? "text-black" : "text-text-muted"
+                          }`}
+                        >
+                          <span className={project.isLimeHighlight ? "text-black" : "text-accent-primary"}>
+                            →
+                          </span>
+                          <span>{highlight}</span>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap gap-2">
+                      {project.tech.map((t, idx) => (
+                        <Badge
+                          key={idx}
+                          variant="tech"
+                          className={
+                            project.isLimeHighlight
+                              ? "bg-black text-accent-primary border-black font-bold"
+                              : "bg-surface-subtle text-white border-border-primary"
+                          }
+                        >
+                          {t}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="lg:self-center flex-shrink-0">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <Button
+                        variant={project.isLimeHighlight ? "secondary" : "primary"}
+                        size="default"
+                        className="inline-flex items-center gap-2"
+                      >
+                        <Github size={18} />
+                        <span>View Repository</span>
+                      </Button>
+                    </a>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center mt-16 pt-4">
+          <a
+            href="https://github.com/DawoodHussain-Repo?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Button variant="secondary" size="lg" className="inline-flex items-center gap-3">
+              <span>View All Repositories on GitHub</span>
+              <ArrowRight size={20} />
+            </Button>
+          </a>
         </div>
       </div>
     </section>

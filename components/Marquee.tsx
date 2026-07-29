@@ -1,15 +1,32 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+
 export function Marquee() {
+  const marqueeRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.to(".marquee-track", {
+        xPercent: -50,
+        repeat: -1,
+        duration: 25,
+        ease: "none",
+      });
+    }, marqueeRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <div className="w-full overflow-hidden bg-surface-inverse text-text-inverse py-4 font-mono text-xs tracking-widest uppercase border-y border-border-primary">
-      <div className="flex whitespace-nowrap animate-marquee gap-8">
-        <span>AVAILABLE FOR FREELANCE • </span>
-        <span>HIRE THE SYSTEM • </span>
-        <span>BUILDING THE FUTURE • </span>
-        <span>MODERN TECH CLEAN CODE • </span>
-        <span>AVAILABLE FOR FREELANCE • </span>
-        <span>HIRE THE SYSTEM • </span>
-        <span>BUILDING THE FUTURE • </span>
-        <span>MODERN TECH CLEAN CODE • </span>
+    <div
+      ref={marqueeRef}
+      className="w-full overflow-hidden bg-surface-muted border-y-2 border-border-primary py-6 sm:py-8 relative select-none font-sans"
+    >
+      <div className="marquee-track flex whitespace-nowrap gap-12 font-display font-extrabold text-2xl sm:text-4xl uppercase text-accent-primary tracking-tight">
+        <span>FULLSTACK ARCHITECTURE • APPLIED AI & LLM PIPELINES • RAG & VECTOR SEARCH • FASTAPI & NEXT.JS • </span>
+        <span>FULLSTACK ARCHITECTURE • APPLIED AI & LLM PIPELINES • RAG & VECTOR SEARCH • FASTAPI & NEXT.JS • </span>
       </div>
     </div>
   );

@@ -34,12 +34,12 @@ export function Dialog({
     <>
       {/* Backdrop */}
       <div
-        className="fixed inset-0 z-modal-backdrop bg-black/40 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 z-[999] bg-black/60 backdrop-blur-sm transition-opacity"
         onClick={onClose}
         aria-hidden="true"
       />
       {/* Container */}
-      <div className={cn("fixed z-modal flex flex-col font-sans", className)}>
+      <div className={cn("fixed z-[1000] flex flex-col font-sans rounded-none", className)}>
         {children}
       </div>
     </>

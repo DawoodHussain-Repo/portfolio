@@ -3,16 +3,16 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const cardVariants = cva(
-  "relative flex flex-col transition-all duration-300 overflow-hidden font-sans",
+  "relative flex flex-col transition-all duration-300 overflow-hidden font-sans rounded-none",
   {
     variants: {
       variant: {
-        default: "bg-surface-base border border-border-primary text-text-primary",
+        default: "bg-surface-base border border-border-muted text-text-primary",
         interactive:
-          "bg-surface-base border border-border-primary text-text-primary hover:bg-surface-muted",
-        dark: "bg-surface-inverse text-text-inverse border border-border-primary",
-        light: "bg-surface-muted text-text-primary border border-border-primary",
-        stat: "bg-surface-base border-r border-border-primary p-10 text-center last:border-r-0 max-md:border-b max-md:border-r-0 max-md:last:border-b-0",
+          "bg-surface-base border border-border-muted text-text-primary hover:border-accent-primary hover:shadow-subtle",
+        dark: "bg-surface-base text-text-primary border border-border-muted hover:border-accent-primary",
+        light: "bg-surface-muted text-text-primary border border-border-muted hover:border-accent-primary",
+        stat: "bg-surface-base border-r border-border-muted p-10 text-center last:border-r-0 max-md:border-b max-md:border-r-0 max-md:last:border-b-0",
       },
     },
     defaultVariants: {
@@ -51,7 +51,7 @@ export const CardTitle = React.forwardRef<
   <h3
     ref={ref}
     className={cn(
-      "text-2xl font-bold tracking-tight text-text-primary",
+      "text-2xl md:text-3xl font-display font-extrabold uppercase tracking-tight text-text-primary",
       className
     )}
     {...props}
@@ -65,7 +65,7 @@ export const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p
     ref={ref}
-    className={cn("text-sm text-text-muted leading-relaxed", className)}
+    className={cn("text-sm text-text-muted leading-relaxed font-sans", className)}
     {...props}
   />
 ));

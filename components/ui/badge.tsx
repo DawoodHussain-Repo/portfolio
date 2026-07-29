@@ -3,23 +3,23 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1.5 font-semibold transition-all uppercase tracking-wider font-sans",
+  "inline-flex items-center gap-1.5 font-mono text-[11px] font-medium tracking-widest uppercase transition-all rounded-none",
   {
     variants: {
       variant: {
-        outline: "border border-border-primary text-text-primary bg-surface-base",
-        solid: "bg-surface-inverse text-text-inverse border border-border-primary",
-        subtle: "bg-surface-muted text-text-muted border border-border-subtle",
-        tech: "text-text-muted border border-border-muted hover:bg-surface-inverse hover:text-text-inverse hover:border-border-primary cursor-default text-xs tracking-normal font-medium px-4 py-2",
+        outline: "border border-border-primary text-text-primary bg-transparent",
+        solid: "bg-accent-primary text-accent-inverse border border-accent-primary",
+        subtle: "bg-surface-subtle text-text-muted border border-border-subtle",
+        tech: "bg-surface-subtle text-text-muted border border-border-muted hover:border-accent-primary hover:text-accent-primary cursor-default px-3 py-1.5",
       },
       size: {
-        default: "px-4 py-2 text-xs",
-        sm: "px-3 py-1 text-[11px]",
-        lg: "px-6 py-3 text-sm",
+        default: "px-3 py-1.5",
+        sm: "px-2.5 py-1 text-[10px]",
+        lg: "px-4 py-2 text-xs",
       },
     },
     defaultVariants: {
-      variant: "outline",
+      variant: "subtle",
       size: "default",
     },
   }
