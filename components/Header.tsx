@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { Download, X, Menu, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Dialog } from "@/components/ui/dialog";
 
 interface HeaderProps {
   onResumeClick: () => void;
@@ -20,42 +21,27 @@ export function Header({ onResumeClick }: HeaderProps) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Prevent body scroll when mobile menu is open
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [mobileMenuOpen]);
-
   return (
     <>
-      {/* Unique Floating Telemetry Island Navbar */}
+      {/* Floating Telemetry Island Navbar */}
       <header
-        className={`fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-[1250px] transition-all duration-300 font-sans rounded-2xl border-2 border-white bg-surface-base/90 backdrop-blur-xl px-6 sm:px-8 py-3.5 flex items-center justify-between ${
+        className={`fixed top-4 left-1/2 -translate-x-1/2 z-[100] w-[94%] max-w-[1300px] transition-all duration-300 font-sans rounded-2xl border-2 border-white bg-surface-base/90 backdrop-blur-xl px-6 sm:px-8 py-3.5 flex items-center justify-between ${
           scrolled
             ? "shadow-[0_8px_30px_rgba(0,0,0,0.9)] border-accent-primary"
             : "shadow-[0_4px_20px_rgba(0,0,0,0.6)]"
         }`}
       >
-        {/* Left: Brand Emblem */}
-        <a href="#" className="flex items-center gap-3 group">
-          <div className="w-2.5 h-2.5 bg-accent-primary animate-ping rounded-full" />
-          <div className="flex flex-col">
-            <span className="text-lg sm:text-xl font-display font-extrabold uppercase tracking-tight text-text-primary group-hover:text-accent-primary transition-colors leading-none">
-              DAWOOD HUSSAIN
-            </span>
-            <span className="text-[10px] font-mono text-accent-primary uppercase tracking-widest font-bold mt-0.5">
-              APPLIED AI & FULLSTACK
-            </span>
-          </div>
+        {/* Left: Stacked Display Logo */}
+        <a href="#" className="flex flex-col group">
+          <span className="text-2xl sm:text-3xl font-display font-extrabold uppercase tracking-tighter text-white leading-[0.82] group-hover:text-accent-primary transition-colors">
+            DAWOOD
+          </span>
+          <span className="text-2xl sm:text-3xl font-sans font-bold italic tracking-tight text-accent-primary leading-[0.82]">
+            HUSSAIN
+          </span>
         </a>
 
-        {/* Center: Sleek Navigation Items (Lime Text, Black Background on Hover, Increased Padding & Size) */}
+        {/* Center: Sleek Navigation Items */}
         <nav className="hidden md:flex items-center gap-3">
           <a
             href="#skills"
@@ -101,69 +87,71 @@ export function Header({ onResumeClick }: HeaderProps) {
         </button>
       </header>
 
-      {/* Fullscreen Mobile Drawer */}
-      <div
-        className={`fixed inset-0 z-[300] bg-surface-base flex flex-col justify-between p-6 sm:p-10 transition-all duration-300 ease-in-out md:hidden font-sans ${
-          mobileMenuOpen
-            ? "opacity-100 pointer-events-auto translate-y-0"
-            : "opacity-0 pointer-events-none -translate-y-8"
-        }`}
+      {/* Mobile Navbar Modal Dialog (Brings Out Modal Instead of Expand Animation) */}
+      <Dialog
+        isOpen={mobileMenuOpen}
+        onClose={() => setMobileMenuOpen(false)}
+        className="inset-x-4 top-16 bottom-16 sm:inset-x-8 sm:top-20 sm:bottom-20 max-w-lg mx-auto bg-surface-base border-4 border-white p-6 sm:p-8 rounded-3xl shadow-[0_12px_60px_rgba(0,0,0,0.95)] flex flex-col justify-between z-[1000]"
       >
-        {/* Drawer Header */}
-        <div className="flex items-center justify-between pb-6 border-b-2 border-border-primary">
+        {/* Modal Header */}
+        <div className="flex items-center justify-between pb-4 border-b-2 border-border-primary">
           <div className="flex flex-col">
-            <span className="text-2xl font-display font-extrabold uppercase tracking-tight text-text-primary leading-none">
-              DAWOOD HUSSAIN
+            <span className="text-2xl font-display font-extrabold uppercase tracking-tighter text-white leading-none">
+              DAWOOD
             </span>
-            <span className="text-xs font-mono text-accent-primary">
-              FAST NUCES 2026
+            <span className="text-2xl font-sans font-bold italic tracking-tight text-accent-primary leading-none">
+              HUSSAIN
             </span>
           </div>
           <button
             onClick={() => setMobileMenuOpen(false)}
-            className="p-3 border-2 border-accent-primary bg-accent-primary text-black cursor-pointer rounded-xl font-bold"
-            aria-label="Close menu"
+            className="p-2.5 border-2 border-accent-primary bg-accent-primary text-black cursor-pointer rounded-xl font-bold shadow-[0_4px_0_0_#FFFFFF]"
+            aria-label="Close modal"
           >
-            <X size={24} />
+            <X size={20} />
           </button>
         </div>
 
-        {/* Drawer Links */}
-        <div className="flex flex-col gap-6 my-auto py-8">
+        {/* Modal Navigation Links */}
+        <div className="flex flex-col gap-4 my-auto py-6">
           <a
             href="#"
-            className="text-3xl font-display font-extrabold uppercase tracking-tight text-text-primary hover:text-accent-primary transition-colors"
+            className="text-2xl font-display font-extrabold uppercase tracking-tight text-text-primary hover:text-accent-primary transition-colors p-3 bg-surface-muted rounded-xl border border-border-primary flex items-center justify-between"
             onClick={() => setMobileMenuOpen(false)}
           >
-            01 // HOME
+            <span>01 // HOME</span>
+            <ArrowUpRight size={20} className="text-accent-primary" />
           </a>
           <a
             href="#skills"
-            className="text-3xl font-display font-extrabold uppercase tracking-tight text-accent-primary hover:text-accent-primary transition-colors"
+            className="text-2xl font-display font-extrabold uppercase tracking-tight text-accent-primary hover:text-accent-primary transition-colors p-3 bg-surface-muted rounded-xl border border-border-primary flex items-center justify-between"
             onClick={() => setMobileMenuOpen(false)}
           >
-            02 // TECHNICAL ARSENAL
+            <span>02 // SKILLS</span>
+            <ArrowUpRight size={20} className="text-accent-primary" />
           </a>
           <a
             href="#work"
-            className="text-3xl font-display font-extrabold uppercase tracking-tight text-accent-primary hover:text-accent-primary transition-colors"
+            className="text-2xl font-display font-extrabold uppercase tracking-tight text-accent-primary hover:text-accent-primary transition-colors p-3 bg-surface-muted rounded-xl border border-border-primary flex items-center justify-between"
             onClick={() => setMobileMenuOpen(false)}
           >
-            03 // FEATURED PROJECTS
+            <span>03 // PROJECTS</span>
+            <ArrowUpRight size={20} className="text-accent-primary" />
           </a>
           <a
             href="https://github.com/DawoodHussain-Repo"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-3xl font-display font-extrabold uppercase tracking-tight text-accent-primary hover:text-accent-primary transition-colors"
+            className="text-2xl font-display font-extrabold uppercase tracking-tight text-accent-primary hover:text-accent-primary transition-colors p-3 bg-surface-muted rounded-xl border border-border-primary flex items-center justify-between"
             onClick={() => setMobileMenuOpen(false)}
           >
-            04 // GITHUB REPOSITORIES
+            <span>04 // GITHUB</span>
+            <ArrowUpRight size={20} className="text-accent-primary" />
           </a>
         </div>
 
-        {/* Drawer Footer */}
-        <div className="flex flex-col gap-6 pt-6 border-t-2 border-border-primary">
+        {/* Modal Footer */}
+        <div className="flex flex-col gap-4 pt-4 border-t-2 border-border-primary">
           <a
             href="/Dawood-Hussain.pdf"
             download="Dawood-Hussain-Resume.pdf"
@@ -177,10 +165,10 @@ export function Header({ onResumeClick }: HeaderProps) {
 
           <div className="flex items-center justify-between font-mono text-xs text-text-muted">
             <span>LAHORE, PAKISTAN</span>
-            <span className="text-accent-primary">FAST NUCES GRADUATE</span>
+            <span className="text-accent-primary font-bold">FAST NUCES 2026</span>
           </div>
         </div>
-      </div>
+      </Dialog>
     </>
   );
 }

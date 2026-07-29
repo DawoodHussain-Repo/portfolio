@@ -1,96 +1,95 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Github, ArrowRight } from "lucide-react";
+import { Github, ArrowRight, ExternalLink } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SectionHeader } from "@/components/ui/section-header";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const engineeringProjects = [
+const helmetProjects = [
   {
     id: "leadtrail",
     number: "01",
-    title: "LeadTrail — AI RFQ Triage SaaS",
-    subtitle: "Founder & Solo Engineer • 2026 – Present",
-    isLimeHighlight: true,
-    description:
-      "Founded and solo-built an AI-powered SaaS that triages incoming RFQs for industrial fastener distributors, architecting a two-stage AI pipeline (Claude Haiku for extraction, LangChain for lead scoring and draft generation). Deployed on Fly.io and Vercel.",
-    highlights: [
-      "Two-stage AI extraction & lead scoring pipeline",
-      "Owned full product lifecycle: pricing strategy & outbound validation",
-      "Deployed on Fly.io & Vercel serving industrial distributors",
-    ],
+    tag: "SAAS FOUNDER",
+    title: "LeadTrail AI RFQ Triage",
+    subtitle: "Two-stage Claude & LangChain extraction pipeline for industrial fastener distributors",
+    year: "2026",
+    image: "/projects/leadtrail.png",
     tech: ["FastAPI", "TanStack Start", "Claude", "LangChain", "Fly.io", "Vercel"],
     github: "https://github.com/DawoodHussain-Repo",
+    highlights: [
+      "Two-stage AI extraction & lead scoring pipeline",
+      "Owned full product lifecycle & outbound validation",
+      "Live deployment on Fly.io & Vercel serving distributors",
+    ],
   },
   {
     id: "gater",
     number: "02",
-    title: "GATeR — Test Repair System",
-    subtitle: "FYP Technical Lead • 2025 – 2026",
-    isLimeHighlight: false,
-    description:
-      "Led technical development of a 4-person FYP — built a RAG pipeline combining Knowledge Graph (Kuzu) traversal and Vector Search (LanceDB) to automatically repair broken Java test methods. Achieved 98.59% compilation rate across 1,207 test cases.",
-    highlights: [
-      "Achieved 98.59% compilation rate vs. 87.90% baseline",
-      "Knowledge Graph (Kuzu) + Vector Search (LanceDB) RAG pipeline",
-      "Quantified component contributions through ablation studies",
-    ],
+    tag: "FYP TECH LEAD",
+    title: "GATeR Test Repair System",
+    subtitle: "Knowledge Graph (Kuzu) & Vector Search (LanceDB) test repair pipeline",
+    year: "2026",
+    image: "/projects/gater.png",
     tech: ["Python", "Kuzu", "LanceDB", "LangChain", "RAG", "Java"],
     github: "https://github.com/DawoodHussain-Repo",
+    highlights: [
+      "Achieved 98.59% compilation rate across 1,207 test cases",
+      "Knowledge Graph + Vector Search hybrid RAG",
+      "Comprehensive ablation studies quantifying components",
+    ],
   },
   {
     id: "docintel",
     number: "03",
-    title: "DocIntel — AI Contract Analysis",
-    subtitle: "End-to-End Contract Intelligence Engine • 2026",
-    isLimeHighlight: false,
-    description:
-      "Built an end-to-end AI platform ingesting PDF contracts and returning structured risk analysis — detecting dangerous clauses, missing protections, and vague exploitable language with IP-based rate limiting on Vercel.",
-    highlights: [
-      "Benchmarked RAG vs. direct LLM prompting for optimal latency",
-      "Detects dangerous clauses, missing protections & vague language",
-      "Structured JSON output pipeline with Vercel rate limiting",
-    ],
+    tag: "AI PLATFORM",
+    title: "DocIntel Contract Analysis",
+    subtitle: "RAG vs prompting benchmarked PDF contract risk engine",
+    year: "2026",
+    image: "/projects/docintel.png",
     tech: ["Next.js", "LangChain.js", "Groq", "Vercel", "Tailwind CSS"],
     github: "https://github.com/DawoodHussain-Repo",
+    highlights: [
+      "Detects dangerous clauses & exploitable language",
+      "Benchmarked RAG vs direct LLM prompting for low latency",
+      "IP-based rate limiting on Vercel deployment",
+    ],
   },
   {
     id: "image-pipeline",
     number: "04",
+    tag: "COMPUTER VISION",
     title: "Image Translation Pipeline",
-    subtitle: "8-Node OCR & Layout Recomposition • 2026",
-    isLimeHighlight: true,
-    description:
-      "Built an 8-node FastAPI pipeline that OCRs text from images, detects source language with an English early-return, translates through the Gemini API, and recomposites translated text back into the original layout with Pillow.",
-    highlights: [
-      "8-node OCR, Gemini translation & Pillow layout recomposition",
-      "Self-correcting verification step re-checking composited output",
-      "Fail-open detection strategy avoiding edge-case failures",
-    ],
+    subtitle: "8-Node OCR & Pillow layout recomposition system",
+    year: "2026",
+    image: "/projects/image_translation.png",
     tech: ["FastAPI", "Tesseract OCR", "Gemini API", "Pillow", "Python"],
     github: "https://github.com/DawoodHussain-Repo",
+    highlights: [
+      "8-node OCR & Gemini translation pipeline",
+      "Self-correcting verification recomposition step",
+      "Fail-open detection strategy avoiding edge-case crashes",
+    ],
   },
   {
     id: "converso",
     number: "05",
-    title: "Converso — AI Voice SaaS",
-    subtitle: "Real-Time AI Companion Platform • 2025",
-    isLimeHighlight: false,
-    description:
-      "Architected and built a full-stack AI voice SaaS with tiered subscription gating and real-time voice conversations via Vapi AI, Clerk auth, Supabase backend, and Sentry observability.",
-    highlights: [
-      "Real-time AI voice conversations via Vapi AI integration",
-      "Scalable Supabase backend with Clerk authentication",
-      "Full solo deployment pipeline & Sentry error tracking",
-    ],
-    tech: ["Next.js", "React 19", "Supabase", "Vapi AI", "Clerk", "Sentry"],
+    tag: "VOICE AI SAAS",
+    title: "Converso AI Voice Companion",
+    subtitle: "Real-Time AI voice platform with Vapi AI & Supabase",
+    year: "2025",
+    image: "/projects/converso.png",
+    tech: ["Next.js", "React 19", "Vapi AI", "Supabase", "Clerk", "Sentry"],
     github: "https://github.com/DawoodHussain-Repo",
+    highlights: [
+      "Real-time AI voice conversations via Vapi AI",
+      "Supabase backend with Clerk authentication",
+      "Sentry monitoring & error tracing pipeline",
+    ],
   },
 ];
 
@@ -100,16 +99,17 @@ export function ProjectsSection() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        ".engineering-project-card",
-        { opacity: 0, y: 40 },
+        ".horizontal-project-card",
+        { opacity: 0, y: 50, scale: 0.97 },
         {
           opacity: 1,
           y: 0,
+          scale: 1,
           duration: 0.6,
           stagger: 0.15,
           ease: "power3.out",
           scrollTrigger: {
-            trigger: ".projects-container",
+            trigger: ".projects-horizontal-list",
             start: "top 80%",
             toggleActions: "play none none none",
           },
@@ -122,118 +122,107 @@ export function ProjectsSection() {
   }, []);
 
   return (
-    <section className="py-20 md:py-28 bg-surface-base font-sans" id="work" ref={sectionRef}>
+    <section className="py-24 md:py-36 bg-surface-base font-sans" id="work" ref={sectionRef}>
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
         <SectionHeader
-          title="Engineering Highlights & Systems"
-          subtitle="Applied AI platforms, SaaS products, RAG systems, and production pipelines engineered from prototype to deployment"
+          title="Featured Engineering Systems"
+          subtitle="Horizontal split layouting — AI project image on the left, system details & repository action on the right"
         />
 
-        <div className="projects-container flex flex-col gap-8 my-12">
-          {engineeringProjects.map((project) => (
-            <div key={project.id} className="engineering-project-card">
-              <Card
-                variant="interactive"
-                className={`p-8 sm:p-10 border-2 rounded-xl transition-all duration-200 ${
-                  project.isLimeHighlight
-                    ? "bg-accent-primary text-black border-white shadow-[0_4px_0_0_#FFFFFF] hover:-translate-y-1 hover:shadow-[0_8px_0_0_#FFFFFF]"
-                    : "bg-surface-muted text-white border-white shadow-[0_4px_0_0_#FFFFFF] hover:border-accent-primary hover:shadow-[0_8px_0_0_#E6FF00] hover:-translate-y-1"
-                }`}
-              >
-                <CardContent className="p-0 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-                  <div className="max-w-3xl">
-                    <div className="flex items-center gap-3 mb-3">
-                      <span
-                        className={`font-mono text-sm font-bold ${
-                          project.isLimeHighlight ? "text-black" : "text-accent-primary"
-                        }`}
-                      >
-                        //{project.number}
-                      </span>
+        {/* Horizontal Project Card List (Image Left, Text Right) */}
+        <div className="projects-horizontal-list flex flex-col gap-10 sm:gap-12 my-12">
+          {helmetProjects.map((project) => (
+            <div
+              key={project.id}
+              className="horizontal-project-card relative flex flex-col lg:flex-row items-stretch gap-8 bg-[#161616] border-2 border-accent-primary rounded-3xl p-6 sm:p-8 md:p-10 transition-all duration-300 shadow-[0_4px_0_0_#FFFFFF] hover:shadow-[0_8px_0_0_#E6FF00] hover:-translate-y-2 group"
+            >
+              {/* Left Side: AI Project Preview Image (No Green Hover Border) */}
+              <div className="w-full lg:w-5/12 flex-shrink-0 h-64 lg:h-auto min-h-[240px] rounded-2xl overflow-hidden border-2 border-border-primary relative bg-black">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute top-3 left-3 bg-black/80 px-2.5 py-1 text-[10px] font-mono text-accent-primary border border-accent-primary rounded">
+                  SYSTEM // {project.year}
+                </div>
+              </div>
+
+              {/* Right Side: Project Title, Details, Tech Stack & Action Button */}
+              <div className="flex-1 flex flex-col justify-between">
+                <div>
+                  {/* Top Metadata */}
+                  <div className="flex justify-between items-center mb-3">
+                    <span className="font-mono text-xs font-bold tracking-widest text-accent-primary">
+                      //{project.number} {project.tag}
+                    </span>
+                    <Badge variant="solid" size="sm" className="font-mono text-[10px] bg-black text-accent-primary border-accent-primary">
+                      SEASON {project.year}
+                    </Badge>
+                  </div>
+
+                  {/* Project Title */}
+                  <h3 className="text-2xl sm:text-3xl lg:text-4xl font-display font-extrabold uppercase tracking-tight text-white mb-2">
+                    {project.title}
+                  </h3>
+
+                  {/* Subtitle Description */}
+                  <p className="text-sm sm:text-base text-text-muted font-sans font-medium leading-relaxed mb-4">
+                    {project.subtitle}
+                  </p>
+
+                  {/* Key Highlights */}
+                  <div className="flex flex-col gap-1.5 mb-6">
+                    {project.highlights.map((highlight, idx) => (
+                      <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm font-bold text-text-muted">
+                        <span className="text-accent-primary">→</span>
+                        <span>{highlight}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* Tech Stack Badges */}
+                  <div className="flex flex-wrap gap-2 mb-6">
+                    {project.tech.map((t, idx) => (
                       <Badge
-                        variant="solid"
-                        size="sm"
-                        className={`font-mono text-xs font-bold ${
-                          project.isLimeHighlight
-                            ? "bg-black text-accent-primary border-black"
-                            : "bg-surface-subtle text-white border-border-primary"
-                        }`}
+                        key={idx}
+                        variant="tech"
+                        className="bg-surface-subtle text-white border-border-primary font-mono text-[10px] font-bold"
                       >
-                        {project.subtitle}
+                        {t}
                       </Badge>
-                    </div>
+                    ))}
+                  </div>
+                </div>
 
-                    <h3
-                      className={`text-2xl sm:text-4xl font-display font-extrabold uppercase tracking-tight mb-3 ${
-                        project.isLimeHighlight ? "text-black" : "text-white"
-                      }`}
-                    >
-                      {project.title}
-                    </h3>
-
-                    <p
-                      className={`text-sm sm:text-base leading-relaxed mb-6 font-sans ${
-                        project.isLimeHighlight ? "text-black font-bold" : "text-text-muted"
-                      }`}
-                    >
-                      {project.description}
-                    </p>
-
-                    <div className="flex flex-col gap-2 mb-6">
-                      {project.highlights.map((highlight, idx) => (
-                        <div
-                          key={idx}
-                          className={`flex items-start gap-2.5 text-xs sm:text-sm font-bold ${
-                            project.isLimeHighlight ? "text-black" : "text-text-muted"
-                          }`}
-                        >
-                          <span className={project.isLimeHighlight ? "text-black" : "text-accent-primary"}>
-                            →
-                          </span>
-                          <span>{highlight}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap gap-2">
-                      {project.tech.map((t, idx) => (
-                        <Badge
-                          key={idx}
-                          variant="tech"
-                          className={
-                            project.isLimeHighlight
-                              ? "bg-black text-accent-primary border-black font-bold"
-                              : "bg-surface-subtle text-white border-border-primary"
-                          }
-                        >
-                          {t}
-                        </Badge>
-                      ))}
-                    </div>
+                {/* Bottom Shelf Action */}
+                <div className="pt-4 border-t border-border-primary flex items-center justify-between">
+                  <div className="font-mono text-xs font-extrabold text-white">
+                    {project.title.split(" ")[0]} <span className="text-accent-primary">{project.year}</span>
                   </div>
 
-                  <div className="lg:self-center flex-shrink-0">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-shrink-0"
+                  >
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      className="font-mono text-xs font-bold rounded-xl shadow-[0_4px_0_0_#FFFFFF]"
                     >
-                      <Button
-                        variant={project.isLimeHighlight ? "secondary" : "primary"}
-                        size="default"
-                        className="inline-flex items-center gap-2"
-                      >
-                        <Github size={18} />
-                        <span>View Repository</span>
-                      </Button>
-                    </a>
-                  </div>
-                </CardContent>
-              </Card>
+                      <span>VIEW REPO</span>
+                      <ExternalLink size={14} />
+                    </Button>
+                  </a>
+                </div>
+              </div>
             </div>
           ))}
         </div>
 
+        {/* Bottom GitHub Repository Action */}
         <div className="text-center mt-16 pt-4">
           <a
             href="https://github.com/DawoodHussain-Repo?tab=repositories"
@@ -241,7 +230,7 @@ export function ProjectsSection() {
             rel="noopener noreferrer"
           >
             <Button variant="secondary" size="lg" className="inline-flex items-center gap-3">
-              <span>View All Repositories on GitHub</span>
+              <span>VIEW ALL REPOSITORIES ON GITHUB</span>
               <ArrowRight size={20} />
             </Button>
           </a>

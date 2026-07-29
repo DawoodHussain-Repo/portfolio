@@ -77,10 +77,9 @@ export function HeroSection() {
             SOFTWARE ENGINEERING GRADUATE • APPLIED AI & FULLSTACK
           </div>
 
-          <h1 className="hero-title text-5xl sm:text-7xl md:text-8xl lg:text-[6.5rem] font-display font-extrabold leading-[0.88] uppercase tracking-tight text-text-primary mb-6">
-            Dawood
-            <br />
-            <span className="text-accent-primary">Hussain</span>
+          <h1 className="hero-title text-5xl sm:text-7xl md:text-8xl lg:text-[6.5rem] leading-[0.88] uppercase tracking-tight text-text-primary mb-6">
+            <span className="font-display font-extrabold block">Dawood</span>
+            <span className="font-sans font-bold italic text-accent-primary block tracking-normal">Hussain</span>
           </h1>
 
           <p className="hero-description text-base sm:text-lg text-text-muted leading-relaxed mb-8 max-w-xl font-sans font-medium">
@@ -161,7 +160,7 @@ export function HeroSection() {
                 </div>
               )}
               <div className="absolute bottom-2 left-2 bg-black/80 px-2.5 py-1 text-[10px] font-mono font-bold text-accent-primary border border-accent-primary rounded">
-                SYS_VERIFIED // 22F-3849
+                SYS_VERIFIED // 22I-2410
               </div>
             </div>
 
@@ -230,7 +229,7 @@ export function HeroSection() {
                   <rect x="154" y="0" width="2" height="36" fill="black" />
                 </svg>
                 <div className="font-mono text-[10px] font-extrabold text-black tracking-widest uppercase mt-0.5">
-                  FAST-NUCES-AI-2026
+                  ID: 22I-2410 // FAST-NUCES-AI-2026
                 </div>
               </div>
             </div>
