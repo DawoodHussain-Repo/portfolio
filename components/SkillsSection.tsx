@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SectionHeader } from "@/components/ui/section-header";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -118,20 +119,30 @@ export function SkillsSection() {
   }, []);
 
   return (
-    <section className="skills-section" id="skills" ref={sectionRef}>
-      <div className="section-header">
-        <h2 className="section-title">Technical Arsenal</h2>
-        <p className="section-subtitle">
-          Technologies and frameworks I use to build modern, scalable
-          applications
-        </p>
-      </div>
+    <section
+      className="skills-section py-20 md:py-28 border-y border-border-primary bg-surface-base font-sans"
+      id="skills"
+      ref={sectionRef}
+    >
+      <SectionHeader
+        title="Technical Arsenal"
+        subtitle="Technologies and frameworks I use to build modern, scalable applications"
+      />
 
-      <div className="skills-grid">
+      <div className="skills-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 border border-border-primary gap-[1px] bg-border-primary">
         {skills.map((skill, index) => (
-          <div key={index} className="skill-item">
-            <img src={skill.icon} alt={skill.name} className="skill-icon" />
-            <span className="skill-name">{skill.name}</span>
+          <div
+            key={index}
+            className="skill-item flex flex-col sm:flex-row items-center gap-3 sm:gap-4 p-5 sm:p-6 bg-surface-base hover:bg-surface-muted transition-colors duration-200"
+          >
+            <img
+              src={skill.icon}
+              alt={skill.name}
+              className="skill-icon w-9 h-9 sm:w-11 sm:h-11 flex-shrink-0 object-contain"
+            />
+            <span className="skill-name text-xs sm:text-sm font-semibold tracking-tight text-center sm:text-left text-text-primary">
+              {skill.name}
+            </span>
           </div>
         ))}
       </div>

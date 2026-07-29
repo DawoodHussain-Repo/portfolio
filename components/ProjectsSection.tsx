@@ -4,6 +4,9 @@ import { useEffect, useRef } from "react";
 import { Github, ArrowRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SectionHeader } from "@/components/ui/section-header";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -71,7 +74,7 @@ export function ProjectsSection() {
     switch (type) {
       case "lines":
         return (
-          <svg className="highlight-graphic" viewBox="0 0 200 200" fill="none">
+          <svg className="w-36 h-36 sm:w-48 sm:h-48 opacity-40" viewBox="0 0 200 200" fill="none">
             {Array.from({ length: 20 }).map((_, i) => (
               <line
                 key={i}
@@ -96,7 +99,7 @@ export function ProjectsSection() {
         );
       case "dots":
         return (
-          <svg className="highlight-graphic" viewBox="0 0 200 200" fill="none">
+          <svg className="w-36 h-36 sm:w-48 sm:h-48 opacity-40" viewBox="0 0 200 200" fill="none">
             {Array.from({ length: 15 }).map((_, i) =>
               Array.from({ length: 15 }).map((_, j) => (
                 <circle
@@ -121,7 +124,7 @@ export function ProjectsSection() {
         );
       case "radial":
         return (
-          <svg className="highlight-graphic" viewBox="0 0 200 200" fill="none">
+          <svg className="w-36 h-36 sm:w-48 sm:h-48 opacity-40" viewBox="0 0 200 200" fill="none">
             {Array.from({ length: 60 }).map((_, i) => {
               const angle = (i * 6 * Math.PI) / 180;
               const x1 = 100;
@@ -146,7 +149,7 @@ export function ProjectsSection() {
       case "geometric":
         return (
           <svg
-            className="highlight-graphic-wide"
+            className="w-48 h-36 sm:w-72 sm:h-48 opacity-40"
             viewBox="0 0 300 200"
             fill="none"
           >
@@ -179,64 +182,81 @@ export function ProjectsSection() {
   };
 
   return (
-    <section className="highlights-section" id="work" ref={sectionRef}>
-      <div className="container">
-        <div className="section-header">
-          <h2 className="section-title">Featured Highlights</h2>
-          <p className="section-subtitle">
-            Key achievements and technical capabilities
-          </p>
-        </div>
+    <section className="py-20 md:py-28 bg-surface-base font-sans" id="work" ref={sectionRef}>
+      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
+        <SectionHeader
+          title="Featured Highlights"
+          subtitle="Key achievements and technical capabilities"
+        />
 
-        <div className="highlights-container">
-          <div className="highlights-grid-top">
+        <div className="highlights-container mt-12 md:mt-20">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
             {highlights.slice(0, 3).map((highlight) => (
-              <div
+              <Card
                 key={highlight.number}
-                className={`highlight-card highlight-card-${highlight.theme}`}
+                variant={highlight.theme === "dark" ? "dark" : "light"}
+                className="highlight-card p-8 sm:p-10 min-h-[300px] flex flex-col justify-between overflow-hidden relative group hover:-translate-y-1 transition-transform duration-300"
               >
-                <div className="highlight-content">
-                  <h3 className="highlight-title">{highlight.title}</h3>
-                  <p className="highlight-subtitle">{highlight.subtitle}</p>
-                  <p className="highlight-description">{highlight.description}</p>
+                <CardContent className="p-0 z-interactive relative">
+                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2 leading-snug">
+                    {highlight.title}
+                  </h3>
+                  <p className="text-xs font-semibold tracking-wider uppercase opacity-70 mb-4">
+                    {highlight.subtitle}
+                  </p>
+                  <p className="text-sm leading-relaxed opacity-85">
+                    {highlight.description}
+                  </p>
+                </CardContent>
+                <div className="text-xs font-mono font-semibold tracking-widest opacity-50 z-interactive relative mt-6">
+                  {highlight.number}
                 </div>
-                <div className="highlight-number">{highlight.number}</div>
-                <div className="highlight-graphic-container">
+                <div className="absolute bottom-0 right-0 z-content pointer-events-none">
                   {renderGraphic(highlight.graphic)}
                 </div>
-              </div>
+              </Card>
             ))}
           </div>
 
-          <div className="highlights-grid-bottom">
+          <div className="grid grid-cols-1 gap-6 mb-12">
             {highlights.slice(3).map((highlight) => (
-              <div
+              <Card
                 key={highlight.number}
-                className={`highlight-card highlight-card-${highlight.theme}`}
+                variant="light"
+                className="highlight-card p-8 sm:p-10 min-h-[260px] flex flex-col justify-between overflow-hidden relative group hover:-translate-y-1 transition-transform duration-300"
               >
-                <div className="highlight-content">
-                  <h3 className="highlight-title">{highlight.title}</h3>
-                  <p className="highlight-subtitle">{highlight.subtitle}</p>
-                  <p className="highlight-description">{highlight.description}</p>
+                <CardContent className="p-0 z-interactive relative max-w-2xl">
+                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight mb-2 leading-snug">
+                    {highlight.title}
+                  </h3>
+                  <p className="text-xs font-semibold tracking-wider uppercase opacity-70 mb-4">
+                    {highlight.subtitle}
+                  </p>
+                  <p className="text-sm leading-relaxed opacity-85">
+                    {highlight.description}
+                  </p>
+                </CardContent>
+                <div className="text-xs font-mono font-semibold tracking-widest opacity-50 z-interactive relative mt-6">
+                  {highlight.number}
                 </div>
-                <div className="highlight-number">{highlight.number}</div>
-                <div className="highlight-graphic-container">
+                <div className="absolute bottom-0 right-0 z-content pointer-events-none">
                   {renderGraphic(highlight.graphic)}
                 </div>
-              </div>
+              </Card>
             ))}
           </div>
 
-          <div className="highlights-cta">
+          <div className="text-center mt-16 sm:mt-20 md:mt-24 pt-4">
             <a
               href="https://github.com/DawoodHussain-Repo?tab=repositories"
               target="_blank"
               rel="noopener noreferrer"
-              className="cta-button-highlight"
             >
-              <Github size={20} />
-              <span>View All Projects on GitHub</span>
-              <ArrowRight size={20} />
+              <Button variant="primary" size="lg" className="inline-flex items-center gap-3">
+                <Github size={20} />
+                <span>View All Projects on GitHub</span>
+                <ArrowRight size={20} />
+              </Button>
             </a>
           </div>
         </div>

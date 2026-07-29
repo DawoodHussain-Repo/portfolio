@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Card } from "@/components/ui/card";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -64,20 +65,32 @@ export function StatsBar() {
   }, []);
 
   return (
-    <section className="stats-section" ref={sectionRef}>
-      <div className="stats-grid">
-        <div className="stat-item">
-          <div className="stat-value">5+</div>
-          <div className="stat-label">Major Projects</div>
-        </div>
-        <div className="stat-item">
-          <div className="stat-value">16+</div>
-          <div className="stat-label">Technologies</div>
-        </div>
-        <div className="stat-item">
-          <div className="stat-value">2026</div>
-          <div className="stat-label">Graduation</div>
-        </div>
+    <section className="stats-section border-b border-border-primary py-0 font-sans" ref={sectionRef}>
+      <div className="stats-grid grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border-primary">
+        <Card variant="stat" className="stat-item py-8 md:py-12 px-6 lg:px-10">
+          <div className="stat-value text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-2 text-text-primary">
+            5+
+          </div>
+          <div className="stat-label text-[10px] sm:text-xs font-semibold tracking-widest uppercase text-text-muted">
+            Major Projects
+          </div>
+        </Card>
+        <Card variant="stat" className="stat-item py-8 md:py-12 px-6 lg:px-10">
+          <div className="stat-value text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-2 text-text-primary">
+            16+
+          </div>
+          <div className="stat-label text-[10px] sm:text-xs font-semibold tracking-widest uppercase text-text-muted">
+            Technologies
+          </div>
+        </Card>
+        <Card variant="stat" className="stat-item py-8 md:py-12 px-6 lg:px-10">
+          <div className="stat-value text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-2 text-text-primary">
+            2026
+          </div>
+          <div className="stat-label text-[10px] sm:text-xs font-semibold tracking-widest uppercase text-text-muted">
+            Graduation
+          </div>
+        </Card>
       </div>
     </section>
   );

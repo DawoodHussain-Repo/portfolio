@@ -51,8 +51,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className={`${bricolageGrotesque.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+    <html lang="en" className={`${bricolageGrotesque.variable} ${jetbrainsMono.variable}`}>
+      <body className="font-sans antialiased">
         {children}
         <Analytics />
       </body>
