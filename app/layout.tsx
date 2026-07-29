@@ -15,9 +15,9 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Dawood Hussain - Full-Stack Developer Portfolio",
-  description: "Portfolio of Dawood Hussain - Full-Stack Developer specializing in React, Next.js, Node.js, AI/ML, and modern web technologies. Building scalable applications with clean code.",
-  keywords: ["Dawood Hussain", "Full-Stack Developer", "React", "Next.js", "Node.js", "TypeScript", "AI/ML", "TensorFlow", "Portfolio"],
+  title: "Dawood Hussain - Applied AI & Fullstack Engineer Portfolio",
+  description: "Portfolio of Dawood Hussain - Software Engineering graduate from FAST NUCES building applied AI systems from prototype to production (LeadTrail, GATeR, DocIntel, Image Translation Pipeline).",
+  keywords: ["Dawood Hussain", "Full-Stack Developer", "Applied AI Engineer", "FAST NUCES", "LangChain", "RAG", "FastAPI", "Next.js", "React", "Python", "LeadTrail"],
   authors: [{ name: "Dawood Hussain" }],
   creator: "Dawood Hussain",
   publisher: "Dawood Hussain",
@@ -25,14 +25,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://dawood-hussain.vercel.app",
-    title: "Dawood Hussain - Full-Stack Developer",
-    description: "Full-Stack Developer specializing in React, Next.js, Node.js, and AI/ML technologies",
+    title: "Dawood Hussain - Applied AI & Fullstack Engineer",
+    description: "Software Engineering graduate from FAST NUCES building applied AI systems from prototype to production",
     siteName: "Dawood Hussain Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dawood Hussain - Full-Stack Developer",
-    description: "Full-Stack Developer specializing in React, Next.js, Node.js, and AI/ML technologies",
+    title: "Dawood Hussain - Applied AI & Fullstack Engineer",
+    description: "Software Engineering graduate from FAST NUCES building applied AI systems from prototype to production",
     creator: "@DHussain16725",
   },
   icons: {

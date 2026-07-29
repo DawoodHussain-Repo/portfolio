@@ -111,7 +111,7 @@ export function HeroSection() {
       <div className="w-full max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 py-12 md:py-20 grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-12 lg:gap-24 items-center">
         <div className="hero-left flex flex-col justify-center items-center lg:items-start text-center lg:text-left order-2 lg:order-1">
           <div className="hero-eyebrow text-xs sm:text-sm font-semibold tracking-widest uppercase mb-6 text-text-muted">
-            Full-Stack Developer
+            Software Engineering Graduate • Applied AI & Fullstack
           </div>
 
           <h1 className="hero-title text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] font-bold leading-[0.95] mb-6 tracking-tight text-text-primary">
@@ -121,15 +121,15 @@ export function HeroSection() {
           </h1>
 
           <p className="hero-description text-base sm:text-lg text-text-muted leading-relaxed mb-8 max-w-lg">
-            Software Engineering student at FAST NUCES, Islamabad. Specializing
-            in building scalable applications with modern technologies, AI/ML
-            integration, and full-stack development.
+            Software Engineering graduate from FAST NUCES building applied AI systems
+            from prototype to production. Founder of LeadTrail (AI RFQ triage SaaS);
+            specializing in fullstack engineering, LLMs, RAG, and agentic AI.
           </p>
 
           <div className="hero-meta flex flex-col gap-4 py-6 my-2 border-y border-border-primary w-full max-w-md items-center lg:items-start">
             <div className="meta-item flex items-center gap-3 text-sm sm:text-base text-text-primary">
               <MapPin size={18} className="flex-shrink-0" />
-              <span>Islamabad, Pakistan</span>
+              <span>Lahore, Pakistan</span>
             </div>
             <div className="meta-item flex items-center gap-3 text-sm sm:text-base text-text-primary">
               <Mail size={18} className="flex-shrink-0" />
@@ -191,7 +191,7 @@ export function HeroSection() {
               FAST NUCES
             </div>
             <div className="text-xs font-mono text-text-muted">
-              CGPA 3.19 • 2026
+              B.S. Software Engineering • CGPA 3.19 • Graduated June 2026
             </div>
           </div>
         </div>

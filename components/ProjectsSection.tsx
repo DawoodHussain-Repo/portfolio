@@ -13,37 +13,37 @@ gsap.registerPlugin(ScrollTrigger);
 const highlights = [
   {
     number: "01",
-    title: "5+ Major Projects",
-    subtitle: "Full-Stack Development",
+    title: "LeadTrail SaaS & DocIntel",
+    subtitle: "Applied AI & Contract Intelligence",
     description:
-      "Engineered diverse applications from fintech forecasting to encrypted messaging platforms.",
+      "Engineered LeadTrail (AI RFQ Triage SaaS with two-stage Claude/LangChain pipeline) and DocIntel (AI contract analysis detecting high-risk clauses).",
     theme: "dark",
     graphic: "lines",
   },
   {
     number: "02",
-    title: "AI/ML Integration",
-    subtitle: "Machine Learning & NLP",
+    title: "98.59% Test Repair Accuracy",
+    subtitle: "GATeR — Knowledge Graph + RAG",
     description:
-      "Built AI-powered platforms using TensorFlow, LangChain, and advanced neural networks.",
+      "Led FYP team building GATeR — combined Kuzu Knowledge Graph traversal and LanceDB vector search to repair broken Java tests across 1,207 test cases.",
     theme: "light",
     graphic: "dots",
   },
   {
     number: "03",
-    title: "16+ Technologies",
-    subtitle: "Modern Tech Stack",
+    title: "8-Node OCR Translation Pipeline",
+    subtitle: "Computer Vision & Text Recomposition",
     description:
-      "Proficient in React, Next.js, Node.js, Python, Docker, and cloud deployment.",
+      "Built an 8-node FastAPI pipeline with Tesseract OCR, Gemini API translation, self-correcting verification, and Pillow layout recomposition.",
     theme: "dark",
     graphic: "radial",
   },
   {
     number: "04",
-    title: "Production-Ready Applications",
-    subtitle: "Scalable & Secure Systems",
+    title: "Production Architecture & Freelance Fullstack",
+    subtitle: "Scalable Systems & Autonomous Delivery",
     description:
-      "Developed enterprise-grade applications with authentication, real-time features, payment processing, and containerized deployment. Implemented best practices for security, performance optimization, and monitoring.",
+      "Scoped, built, and deployed fullstack client applications and AI SaaS platforms. Experienced across React, Next.js, TanStack Start, FastAPI, Node.js, Docker, Fly.io, Vercel, Supabase, and Vector Databases.",
     theme: "light-wide",
     graphic: "geometric",
   },
@@ -185,8 +185,8 @@ export function ProjectsSection() {
     <section className="py-20 md:py-28 bg-surface-base font-sans" id="work" ref={sectionRef}>
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
         <SectionHeader
-          title="Featured Highlights"
-          subtitle="Key achievements and technical capabilities"
+          title="Engineering Highlights"
+          subtitle="Key technical milestones across applied AI, RAG systems, and production software"
         />
 
         <div className="highlights-container mt-12 md:mt-20">

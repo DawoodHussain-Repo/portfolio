@@ -30,7 +30,7 @@ export function StatsBar() {
         },
       );
 
-      // Animate the numbers counting up
+      // Animate numbers counting up
       const statValues = document.querySelectorAll(".stat-value");
       statValues.forEach((stat) => {
         const target = stat.textContent || "0";
@@ -72,15 +72,15 @@ export function StatsBar() {
             5+
           </div>
           <div className="stat-label text-[10px] sm:text-xs font-semibold tracking-widest uppercase text-text-muted">
-            Major Projects
+            Shipped AI & Fullstack Systems
           </div>
         </Card>
         <Card variant="stat" className="stat-item py-8 md:py-12 px-6 lg:px-10">
           <div className="stat-value text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-2 text-text-primary">
-            16+
+            20+
           </div>
           <div className="stat-label text-[10px] sm:text-xs font-semibold tracking-widest uppercase text-text-muted">
-            Technologies
+            Technologies & Tools
           </div>
         </Card>
         <Card variant="stat" className="stat-item py-8 md:py-12 px-6 lg:px-10">
@@ -88,7 +88,7 @@ export function StatsBar() {
             2026
           </div>
           <div className="stat-label text-[10px] sm:text-xs font-semibold tracking-widest uppercase text-text-muted">
-            Graduation
+            Software Engineering Graduate
           </div>
         </Card>
       </div>

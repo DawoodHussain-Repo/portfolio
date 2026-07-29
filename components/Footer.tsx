@@ -19,8 +19,9 @@ export function Footer() {
             Dawood Hussain
           </h3>
           <p className="text-sm md:text-base text-text-muted leading-relaxed max-w-md">
-            Full-Stack Developer specializing in building scalable applications with modern technologies. 
-            Currently pursuing Software Engineering at FAST NUCES, Islamabad.
+            Software Engineering graduate from FAST NUCES building applied AI systems
+            from prototype to production. Specializing in Fullstack Engineering,
+            RAG pipelines, and Agentic AI.
           </p>
         </div>
 
@@ -83,7 +84,7 @@ export function Footer() {
               <span>Phone</span>
             </a>
             <a
-              href="https://linkedin.com/in/dawood-hussain"
+              href="https://linkedin.com/in/dawood-hussain-6a800622a"
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm text-text-primary hover:opacity-50 transition-opacity inline-flex items-center gap-2.5"
@@ -107,7 +108,7 @@ export function Footer() {
       <div className="mt-10 md:mt-20 pt-6 md:pt-8 border-t border-border-primary flex flex-col md:flex-row justify-between items-center gap-5 text-center md:text-left">
         <div className="text-sm text-text-muted inline-flex items-center">
           <MapPin size={14} className="mr-1.5 flex-shrink-0" />
-          © 2025 Dawood Hussain. All rights reserved.
+          © 2026 Dawood Hussain. Lahore, Pakistan.
         </div>
         <div className="flex gap-6">
           <a
@@ -120,7 +121,7 @@ export function Footer() {
             <Github size={20} />
           </a>
           <a
-            href="https://linkedin.com/in/dawood-hussain"
+            href="https://linkedin.com/in/dawood-hussain-6a800622a"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
