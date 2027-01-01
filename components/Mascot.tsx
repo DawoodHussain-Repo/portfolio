@@ -67,7 +67,7 @@ export function Mascot({ className = "" }: { className?: string }) {
 
           // The pen starts at the tangle and runs both ways until the desk spans the page. Then he is drawn behind it.
           const draw = gsap
-            .timeline({ defaults: { ease: "power2.inOut" } })
+            .timeline({ paused: true, defaults: { ease: "power2.inOut" } })
             .from(q("[data-desk]"), { drawSVG: "34% 34%", duration: 2, ease: "power1.inOut" }, 0)
             .from(q("[data-head] [data-blot]"), { drawSVG: 0, duration: 0.9, stagger: 0.15 }, 0.35)
             .from(q("[data-head] [data-ink]"), { drawSVG: 0, duration: 0.5, stagger: 0.05 }, 0.6)
@@ -154,6 +154,7 @@ export function Mascot({ className = "" }: { className?: string }) {
 
           const watcher = new IntersectionObserver(([entry]) => {
             visible = entry.isIntersecting
+            if (visible && !ready) draw.play()
             if (ready) idle.paused(!visible)
             action?.paused(!visible)
             pop?.paused(!visible)

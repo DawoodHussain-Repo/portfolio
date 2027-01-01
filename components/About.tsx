@@ -1,4 +1,5 @@
 import { FileText } from "@phosphor-icons/react/dist/ssr/FileText"
+import { Mascot } from "@/components/Mascot"
 import { ButtonLink } from "@/components/ui/Button"
 import { Heading } from "@/components/ui/Heading"
 import { Reveal } from "@/components/ui/Reveal"
@@ -16,17 +17,9 @@ export function About() {
   return (
     <Section id="about" tone="soft" corner="left" aria-labelledby="about-title">
       <Container className="grid gap-14 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:items-center md:gap-12 lg:gap-24">
-        {/* Cut-out photo standing on a quiet panel shaped like the left hook of the logo. */}
-        <div className="w-full max-w-sm overflow-hidden rounded-t-edge rounded-b-full bg-sunk md:max-w-none">
-          <img
-            src="/portrait.webp"
-            alt="Portrait of Dawood Hussain"
-            width={960}
-            height={1200}
-            loading="lazy"
-            decoding="async"
-            className="aspect-[4/5] w-full object-cover"
-          />
+        {/* The same doodle as the hero. It draws itself when it scrolls into view. */}
+        <div className="w-full max-w-sm overflow-hidden rounded-card bg-page px-4 pt-8 md:max-w-none">
+          <Mascot className="h-auto w-full overflow-hidden!" />
         </div>
 
         <div>
