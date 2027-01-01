@@ -1,66 +1,41 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Anybody, Bricolage_Grotesque, JetBrains_Mono } from "next/font/google"
+import { Funnel_Display, Funnel_Sans } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 
-const anybody = Anybody({
-  subsets: ["latin"],
-  variable: "--font-anybody",
-})
+const display = Funnel_Display({ subsets: ["latin"], variable: "--font-funnel-display" })
+const sans = Funnel_Sans({ subsets: ["latin"], variable: "--font-funnel-sans" })
 
-const bricolageGrotesque = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-bricolage",
-})
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-})
+const title = "Dawood Hussain, software engineer for applied AI"
+const description =
+  "Software engineer in Lahore who builds applied AI systems from prototype to production. Founder of LeadTrail."
 
 export const metadata: Metadata = {
-  title: "Dawood Hussain - Full-Stack Developer & AI Engineer Portfolio",
-  description: "Portfolio of Dawood Hussain - Software Engineering graduate from FAST NUCES building applied AI systems from prototype to production (LeadTrail, GATeR, DocIntel, Image Translation Pipeline).",
-  keywords: ["Dawood Hussain", "Full-Stack Developer", "AI Engineer", "FAST NUCES", "LangChain", "RAG", "FastAPI", "Next.js", "React", "Python", "LeadTrail"],
+  metadataBase: new URL("https://dawood-hussain.vercel.app"),
+  title,
+  description,
   authors: [{ name: "Dawood Hussain" }],
-  creator: "Dawood Hussain",
-  publisher: "Dawood Hussain",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://dawood-hussain.vercel.app",
-    title: "Dawood Hussain - Full-Stack Developer & AI Engineer",
-    description: "Software Engineering graduate from FAST NUCES building applied AI systems from prototype to production",
-    siteName: "Dawood Hussain Portfolio",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Dawood Hussain - Full-Stack Developer & AI Engineer",
-    description: "Software Engineering graduate from FAST NUCES building applied AI systems from prototype to production",
-    creator: "@DHussain16725",
-  },
-  icons: {
-    icon: [
-      {
-        url: "/logo.svg",
-        type: "image/svg+xml",
-      },
-    ],
-  },
+  openGraph: { type: "website", url: "/", title, description, siteName: "Dawood Hussain" },
+  twitter: { card: "summary_large_image", title, description, creator: "@DHussain16725" },
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+// Light unless the visitor chose dark before. Also holds the hero back until its timeline starts,
+// and lifts that by itself if the app never hydrates.
+const introScript = `(d=>{try{if(localStorage.theme==="dark")d.dataset.theme="dark"}catch{}d.dataset.intro="";setTimeout(()=>{delete d.dataset.intro},3500)})(document.documentElement)`
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
-      className={`${anybody.variable} ${bricolageGrotesque.variable} ${jetbrainsMono.variable}`}
+      data-theme="light"
+      className={`${display.variable} ${sans.variable}`}
+      suppressHydrationWarning
     >
-      <body className="font-sans antialiased bg-surface-base text-text-primary">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      </head>
+      <body className="overflow-x-clip bg-page font-sans text-base text-ink antialiased">
         {children}
         <Analytics />
       </body>

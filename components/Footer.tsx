@@ -1,181 +1,106 @@
-"use client";
+"use client"
 
-import {
-  Github,
-  Linkedin,
-  Twitter,
-  Mail,
-  Code2,
-  Briefcase,
-  FileText,
-  Phone,
-  MapPin,
-  ArrowUpRight,
-} from "lucide-react";
-import { Badge } from "@/components/ui/badge";
+import { useRef } from "react"
+import { ArrowUp } from "@phosphor-icons/react/dist/ssr/ArrowUp"
+import { EnvelopeSimple } from "@phosphor-icons/react/dist/ssr/EnvelopeSimple"
+import { FileText } from "@phosphor-icons/react/dist/ssr/FileText"
+import { GithubLogo } from "@phosphor-icons/react/dist/ssr/GithubLogo"
+import { LinkedinLogo } from "@phosphor-icons/react/dist/ssr/LinkedinLogo"
+import { Phone } from "@phosphor-icons/react/dist/ssr/Phone"
+import { XLogo } from "@phosphor-icons/react/dist/ssr/XLogo"
+import { MarkPoster } from "@/components/brand/Mark"
+import { Wordmark } from "@/components/brand/Wordmark"
+import { ButtonLink } from "@/components/ui/Button"
+import { Heading } from "@/components/ui/Heading"
+import { gsap, useGSAP, MOTION_OK, SLIT } from "@/lib/gsap"
+import { site } from "@/lib/site"
+
+const elsewhere = [
+  { label: "GitHub", href: site.github, icon: GithubLogo },
+  { label: "LinkedIn", href: site.linkedin, icon: LinkedinLogo },
+  { label: "X", href: site.x, icon: XLogo },
+  { label: "CV, PDF", href: site.cv, icon: FileText },
+]
 
 export function Footer() {
+  const root = useRef<HTMLElement>(null)
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia()
+      mm.add(MOTION_OK, () => {
+        // The two hooks slide together along the slit and lock while the name rises beside them.
+        gsap
+          .timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: "[data-lockup]",
+              start: "top bottom",
+              end: () => `+=${root.current!.querySelector<HTMLElement>("[data-lockup]")!.offsetHeight * 0.95}`,
+              scrub: true,
+              invalidateOnRefresh: true,
+            },
+          })
+          .from("[data-hook='a']", { x: SLIT.x * 190, y: SLIT.y * 190, duration: 1, ease: "power2.out" }, 0)
+          .from("[data-hook='b']", { x: -SLIT.x * 190, y: -SLIT.y * 190, duration: 1, ease: "power2.out" }, 0)
+          .from("[data-letter='0']", { y: 130, duration: 0.6, stagger: 0.07, ease: "power2.out" }, 0.1)
+          .from("[data-letter='1']", { y: 142, duration: 0.6, stagger: 0.06, ease: "power2.out" }, 0.2)
+      })
+    },
+    { scope: root },
+  )
+
   return (
-    <footer className="border-t-2 border-border-primary py-16 md:py-24 font-sans bg-surface-base text-text-primary">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr] gap-12 lg:gap-16">
-        
-        {/* Left Column: Brand & Narrative */}
-        <div className="flex flex-col justify-between">
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <Badge variant="solid" size="sm" className="font-mono text-xs font-bold">
-                FAST NUCES 2026
-              </Badge>
-              <span className="font-mono text-xs text-accent-primary font-bold">
-                SYS_STATUS // ONLINE
-              </span>
-            </div>
-
-            <h3 className="text-3xl md:text-5xl font-display font-extrabold uppercase tracking-tight mb-4 text-text-primary">
-              DAWOOD <span className="text-accent-primary">HUSSAIN</span>
-            </h3>
-
-            <p className="text-sm md:text-base text-text-muted leading-relaxed max-w-md font-sans font-medium">
-              Software Engineering graduate from FAST NUCES building applied AI systems
-              from prototype to production. Specializing in Fullstack Engineering,
-              RAG pipelines, and Agentic AI.
-            </p>
-          </div>
-
-          <div className="mt-8 font-mono text-xs text-text-subtle">
-            // FOUNDER OF LEADTRAIL & LEAD TECH ON GATER FYP
-          </div>
-        </div>
-
-        {/* Center Column: Quick Navigation Links */}
+    <footer
+      ref={root}
+      id="contact"
+      data-theme="dark"
+      className="relative isolate -mt-hook flex min-h-svh flex-col justify-between gap-14 overflow-x-clip rounded-tr-hook bg-coal-900 pt-24 pb-4 text-ink md:pt-36"
+    >
+      <div className="wrap grid gap-9 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
-          <h4 className="text-xs font-mono font-bold tracking-widest uppercase mb-6 text-accent-primary">
-            NAVIGATION
-          </h4>
-          <div className="flex flex-col gap-3 font-mono text-sm">
+          <Heading className="max-w-[14ch]">Tell me what you need built</Heading>
+          <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
+            <ButtonLink href={`mailto:${site.email}`} icon={<EnvelopeSimple />}>
+              {site.email}
+            </ButtonLink>
             <a
-              href="#skills"
-              className="text-text-primary hover:text-accent-primary transition-colors inline-flex items-center gap-2"
+              href={site.phoneHref}
+              className="flex min-h-11 items-center gap-2.5 text-lead transition-colors hover:text-lime-400"
             >
-              <Code2 size={16} className="text-accent-primary" />
-              <span>01 // TECHNICAL ARSENAL</span>
-            </a>
-            <a
-              href="#work"
-              className="text-text-primary hover:text-accent-primary transition-colors inline-flex items-center gap-2"
-            >
-              <Briefcase size={16} className="text-accent-primary" />
-              <span>02 // FEATURED PROJECTS</span>
-            </a>
-            <a
-              href="https://github.com/DawoodHussain-Repo"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-text-primary hover:text-accent-primary transition-colors inline-flex items-center gap-2"
-            >
-              <Github size={16} className="text-accent-primary" />
-              <span>03 // GITHUB REPOS</span>
-              <ArrowUpRight size={14} />
-            </a>
-            <a
-              href="/Dawood-Hussain.pdf"
-              download="Dawood-Hussain-Resume.pdf"
-              className="text-text-primary hover:text-accent-primary transition-colors inline-flex items-center gap-2"
-            >
-              <FileText size={16} className="text-accent-primary" />
-              <span>04 // DOWNLOAD CV</span>
+              <Phone className="size-5 text-lime-400" aria-hidden="true" />
+              {site.phone}
             </a>
           </div>
         </div>
 
-        {/* Right Column: Contact Details */}
-        <div>
-          <h4 className="text-xs font-mono font-bold tracking-widest uppercase mb-6 text-accent-primary">
-            CONNECT
-          </h4>
-          <div className="flex flex-col gap-3 font-mono text-sm">
-            <a
-              href="mailto:dawood90999@gmail.com"
-              className="text-text-primary hover:text-accent-primary transition-colors inline-flex items-center gap-2"
-            >
-              <Mail size={16} className="text-accent-primary" />
-              <span>dawood90999@gmail.com</span>
-            </a>
-            <a
-              href="tel:+923054449099"
-              className="text-text-primary hover:text-accent-primary transition-colors inline-flex items-center gap-2"
-            >
-              <Phone size={16} className="text-accent-primary" />
-              <span>+92 305 444 9099</span>
-            </a>
-            <a
-              href="https://linkedin.com/in/dawood-hussain-6a800622a"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-text-primary hover:text-accent-primary transition-colors inline-flex items-center gap-2"
-            >
-              <Linkedin size={16} className="text-accent-primary" />
-              <span>LinkedIn</span>
-              <ArrowUpRight size={14} />
-            </a>
-            <a
-              href="https://x.com/DHussain16725"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-text-primary hover:text-accent-primary transition-colors inline-flex items-center gap-2"
-            >
-              <Twitter size={16} className="text-accent-primary" />
-              <span>X (Twitter)</span>
-              <ArrowUpRight size={14} />
-            </a>
-          </div>
-        </div>
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-3 lg:w-104">
+          {elsewhere.map(({ label, href, icon: Icon }) => (
+            <li key={label}>
+              <ButtonLink href={href} variant="quiet" target="_blank" rel="noopener noreferrer" className="w-full" icon={<Icon />}>
+                {label}
+              </ButtonLink>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      {/* Bottom Barcode & Copyright Section */}
-      <div className="mt-16 pt-8 border-t border-border-primary flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
-        <div className="text-xs font-mono text-text-muted flex items-center gap-2">
-          <MapPin size={14} className="text-accent-primary flex-shrink-0" />
-          <span>© 2026 DAWOOD HUSSAIN • LAHORE, PAKISTAN • FAST NUCES</span>
+      <div className="wrap">
+        {/* Same proportions as public/logo.svg. Stacks on phones so the name fills the width. */}
+        <div data-lockup className="flex flex-col gap-7 md:max-w-[max(40rem,calc(220svh-35rem))] md:flex-row md:items-stretch md:gap-[5.5%]">
+          <MarkPoster a="fill-lime-400" className="w-[26%] md:w-[23.7%]" />
+          <Wordmark id="footer-name" className="w-full md:w-[70.8%]" />
         </div>
+        <p className="sr-only">{site.name}</p>
 
-        <div className="flex items-center gap-4">
-          <a
-            href="https://github.com/DawoodHussain-Repo"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="GitHub"
-            className="w-10 h-10 border border-border-primary bg-surface-muted flex items-center justify-center text-text-primary hover:border-accent-primary hover:text-accent-primary transition-colors rounded-lg"
-          >
-            <Github size={18} />
-          </a>
-          <a
-            href="https://linkedin.com/in/dawood-hussain-6a800622a"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="w-10 h-10 border border-border-primary bg-surface-muted flex items-center justify-center text-text-primary hover:border-accent-primary hover:text-accent-primary transition-colors rounded-lg"
-          >
-            <Linkedin size={18} />
-          </a>
-          <a
-            href="https://x.com/DHussain16725"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="X (Twitter)"
-            className="w-10 h-10 border border-border-primary bg-surface-muted flex items-center justify-center text-text-primary hover:border-accent-primary hover:text-accent-primary transition-colors rounded-lg"
-          >
-            <Twitter size={18} />
-          </a>
-          <a
-            href="mailto:dawood90999@gmail.com"
-            aria-label="Email"
-            className="w-10 h-10 border border-border-primary bg-surface-muted flex items-center justify-center text-text-primary hover:border-accent-primary hover:text-accent-primary transition-colors rounded-lg"
-          >
-            <Mail size={18} />
+        <div className="mt-8 flex items-center justify-between gap-6 text-muted">
+          <p>{site.city}</p>
+          <a href="#top" className="flex min-h-11 items-center gap-2 transition-colors hover:text-lime-400">
+            Back to top
+            <ArrowUp className="size-5 text-lime-400" aria-hidden="true" />
           </a>
         </div>
       </div>
     </footer>
-  );
+  )
 }
