@@ -12,7 +12,12 @@ const description =
   "Software engineer in Lahore who builds applied AI systems from prototype to production. Founder of LeadTrail."
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dawood-hussain.vercel.app"),
+  metadataBase: new URL(
+    // Vercel provides the production domain at build time.
+    process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000",
+  ),
   title,
   description,
   authors: [{ name: "Dawood Hussain" }],

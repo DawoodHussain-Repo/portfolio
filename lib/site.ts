@@ -9,3 +9,9 @@ export const site = {
   x: "https://x.com/DHussain16725",
   cv: "/Dawood-Hussain.pdf",
 }
+
+export const repos = {
+  // The DocIntel write-up on the CV matches the repository named Scano.
+  docintel: `${site.github}/Scano`,
+  imageTranslation: `${site.github}/Ai-Powered-Tag-Translator-`,
+}

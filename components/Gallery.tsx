@@ -7,7 +7,7 @@ import { ButtonLink } from "@/components/ui/Button"
 import { Heading } from "@/components/ui/Heading"
 import { Container, Section } from "@/components/ui/Section"
 import { Surface } from "@/components/ui/Surface"
-import { site } from "@/lib/site"
+import { repos, site } from "@/lib/site"
 
 const sheet = "scroll-mt-20 overflow-clip lg:min-h-[clamp(34rem,100svh-8rem,46rem)] lg:scroll-mt-24"
 
@@ -42,6 +42,9 @@ export function Gallery() {
                 performed better.
               </p>
               <Stack>Next.js, LangChain.js, Groq, Vercel</Stack>
+              <ButtonLink href={repos.docintel} variant="solid" icon={<GithubLogo />} className="mt-6">
+                View code
+              </ButtonLink>
               <p className="mt-6 text-sm text-muted">The page shown is an example, not a real contract.</p>
             </div>
             {/* On desktop the page runs off the bottom of the sheet. */}
@@ -67,6 +70,9 @@ export function Gallery() {
                 and retries the translation once. If that fails too, it returns what it has.
               </p>
               <Stack>FastAPI, Tesseract OCR, Gemini API, Pillow</Stack>
+              <ButtonLink href={repos.imageTranslation} variant="solid" icon={<GithubLogo />} className="mt-6">
+                View code
+              </ButtonLink>
               <p className="mt-6 text-sm">The sign is an example, drawn for this page.</p>
             </div>
             <div className="overflow-hidden pb-10 lg:flex lg:items-center lg:overflow-visible lg:pb-0">
